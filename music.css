@@ -1,0 +1,21 @@
+/* Controllo audio del sito */
+.music-toggle {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 19;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .65rem .95rem;
+  border: 1px solid #aebd98;
+  border-radius: 999px;
+  color: #fff;
+  background: #2f3a17;
+  box-shadow: 0 3px 12px #1f24132b;
+  font: 700 .88rem system-ui, sans-serif;
+  cursor: pointer;
+}
+.music-toggle[aria-pressed="true"] { background: #6e1526; }
+.music-toggle:focus-visible { outline: 3px solid #6e1526; outline-offset: 3px; }
+@media print { .music-toggle { display: none; } }
