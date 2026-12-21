@@ -44,6 +44,7 @@ a{color:inherit}
 <link rel="stylesheet" href="./quote.css">
 
 
+
 <link rel="stylesheet" href="./preventivo-schema.css">
 </head>
 <body>
@@ -490,6 +491,11 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
             <label>Numero di ante o pannelli<input name="ante" type="number" min="1" max="8" step="1" value="1" required></label>
           </div>
         </details>
+        <div class="quote-drawing-panel tree-drawing-panel">
+          <p class="quote-drawing-title">Abaco delle misure</p>
+          <svg class="quote-drawing" viewBox="0 0 440 340" role="img" aria-label="Schema del serramento"></svg>
+          <p class="quote-drawing-caption">Vista dall’interno. Ante numerate da destra a sinistra. I indica apertura interna, E esterna. Il colore rappresenta la finitura interna.</p>
+        </div>
         <details class="tree-step">
           <summary><span class="tree-number">3</span><span>Apertura</span></summary>
           <div class="tree-body">
@@ -540,11 +546,7 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
       </div>
       <button type="button" class="btn btn-line tree-reset">Azzera configurazione</button>
     </form>
-    <aside class="tree-summary"><div class="quote-drawing-panel">
-      <p class="quote-drawing-title">Abaco delle misure</p>
-      <svg class="quote-drawing" viewBox="0 0 440 340" role="img" aria-label="Schema del serramento"></svg>
-      <p class="quote-drawing-caption">Vista dall’interno. Ante numerate da destra a sinistra. I indica apertura interna, E esterna. Il colore rappresenta la finitura interna.</p>
-    </div><h2>Riepilogo</h2><p>Le scelte aggiornano il riepilogo in tempo reale.</p><div class="tree-result" aria-live="polite"></div><a class="btn btn-wine tree-contact" target="_blank" rel="noopener noreferrer">Richiedi preventivo su WhatsApp</a><p class="tree-note">La fattibilità e il prezzo saranno confermati dall’azienda.</p></aside>
+    <aside class="tree-summary"><h2>Riepilogo</h2><p>Le scelte aggiornano il riepilogo in tempo reale.</p><div class="tree-result" aria-live="polite"></div><a class="btn btn-wine tree-contact" target="_blank" rel="noopener noreferrer">Richiedi preventivo su WhatsApp</a><p class="tree-note">La fattibilità e il prezzo saranno confermati dall’azienda.</p></aside>
   </div></section>
 </div>
 
@@ -769,7 +771,7 @@ function route(){
   const h=location.hash.slice(1), page=PAGES.includes(h)?h:'home';
   PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===page));
   document.querySelectorAll('[data-nav]').forEach(a=>{ if(a.dataset.nav===page && a.classList.contains('l')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  document.title=(page==='home'?'':({'chi-siamo':'Chi siamo','prodotti':'Prodotti','sistemi':'I nostri sistemi','lavorazione':'Come lavoriamo','preventivo':'Preventivo Ideale','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo'})[page]+' · ')+AZ.nome;
+  document.title=(page==='home'?'':({'chi-siamo':'Chi siamo','prodotti':'Prodotti','sistemi':'I nostri sistemi','lavorazione':'Come lavoriamo','preventivo':'Preventivo Ideale','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo'})[page]+' · ')+AZ.nome;
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route); route();
