@@ -1,0 +1,32 @@
+.ai-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:1.5rem; align-items:start; }
+#p-preventivo-ai { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+#p-preventivo-ai h1,#p-preventivo-ai h2 { font-family:inherit; letter-spacing:-.03em; }
+.ai-guide,.ai-summary { min-width:0; background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.3rem; }
+.ai-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:start; gap:.7rem; }
+.ai-heading h2,.ai-summary h2 { font-size:clamp(1.5rem,3vw,2rem); }
+.ai-heading p,.ai-progress,.ai-price-detail { color:var(--muted); font-size:.9rem; }
+.ai-progress { margin:1rem 0 .5rem; font-weight:650; }
+.ai-chat { display:flex; flex-direction:column; gap:.6rem; padding:1rem; min-height:170px; max-height:380px; overflow:auto; background:#f3f5ed; border:1px solid #d4ddc8; border-radius:12px; }
+.ai-bubble { max-width:90%; padding:.7rem .85rem; border-radius:13px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.ai-bubble.assistant { align-self:flex-start; background:#fff; border:1px solid #d8dfce; color:var(--ink); }
+.ai-bubble.client { align-self:flex-end; background:var(--olive-deep); color:white; }
+.ai-actions { display:grid; gap:.7rem; margin-top:1rem; }
+.ai-options { display:flex; flex-wrap:wrap; gap:.5rem; }
+.ai-options button,.ai-summary-row { cursor:pointer; font:600 .94rem/1.35 system-ui,sans-serif; color:var(--olive-deep); border:1px solid #aebd98; background:#fff; border-radius:9px; padding:.6rem .8rem; }
+.ai-options button { display:flex; align-items:center; gap:.45rem; }
+.ai-options button[aria-pressed="true"],.ai-options button:hover { background:#e5ecd6; border-color:var(--olive-deep); }
+.ai-options button[data-suggested="true"] { border-color:#70874d; background:#edf3df; }
+.ai-options button[data-suggested="true"]::after { content:"Da valutare"; font-size:.68rem; font-weight:750; color:#38521c; background:#dce9c7; padding:.2rem .35rem; border-radius:4px; }
+.ai-chip { width:20px; height:20px; border:1px solid #929c90; border-radius:4px; }
+.ai-entry { display:flex; gap:.5rem; }
+.ai-entry input { flex:1; min-width:0; padding:.65rem; border:1px solid var(--line); border-radius:8px; font:inherit; }
+.ai-error { color:var(--wine); font-size:.9rem; }
+.ai-back { margin-top:.7rem; }
+.ai-back:disabled { opacity:.5; cursor:default; }
+.ai-summary .tree-price { margin:0 0 1rem; }
+.ai-summary .quote-drawing-panel { margin:0 0 1rem; }
+.ai-summary-list { display:grid; gap:.4rem; margin:.8rem 0 1rem; }
+.ai-summary-row { display:flex; justify-content:space-between; gap:.7rem; text-align:left; }
+.ai-summary-row span { font-weight:400; text-align:right; color:var(--muted); }
+.ai-whatsapp { display:block; text-align:center; }
+@media(max-width:800px) { .ai-layout { grid-template-columns:1fr; } }

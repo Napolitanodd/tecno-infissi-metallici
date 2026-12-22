@@ -46,6 +46,7 @@ a{color:inherit}
 
 
 <link rel="stylesheet" href="./preventivo-schema.css">
+<link rel="stylesheet" href="./ai-guide.css">
 </head>
 <body>
 
@@ -73,6 +74,7 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
     <a class="l" href="#lavorazione" data-nav="lavorazione">Come lavoriamo</a>
     <a class="l" href="#sistemi" data-nav="sistemi">Sistemi</a>
     <a class="l" href="#preventivo-schema" data-nav="preventivo-schema">Preventivo</a>
+    <a class="l" href="#preventivo-ai" data-nav="preventivo-ai">Preventivo con AI</a>
   </div></nav>
 </header>
 
@@ -552,6 +554,25 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
 </div>
 
 <!-- TREE-PREVENTIVO-END -->
+<div class="page" id="p-preventivo-ai">
+  <section class="hero-in"><div class="wrap"><span class="eyebrow">Configuratore guidato</span><h1>Preventivo con AI</h1><p>Racconta cosa ti serve. La guida ti aiuta a scegliere il serramento passo dopo passo.</p></div></section>
+  <section class="sec"><div class="wrap ai-layout">
+    <div class="ai-guide">
+      <div class="ai-heading"><div><h2>Guida al preventivo</h2><p>Prototipo locale con suggerimenti automatici basati sulle risposte.</p></div><button type="button" class="btn btn-line ai-reset">Ricomincia</button></div>
+      <p class="ai-progress" aria-live="polite"></p>
+      <div class="ai-chat" role="log" aria-label="Conversazione"></div>
+      <div class="ai-actions"></div>
+      <p class="ai-error" role="status"></p>
+      <button type="button" class="btn btn-line ai-back">← Torna indietro</button>
+    </div>
+    <aside class="ai-summary"><div class="tree-price" aria-live="polite"><h3>STIMA DIMOSTRATIVA</h3><p class="tree-price-value ai-price">Da completare</p><p class="ai-price-detail"></p><p class="tree-note">Tariffe di esempio. IVA, posa, vetri speciali e accessori esclusi. Il prezzo definitivo sarà confermato dall’azienda.</p></div>
+      <div class="quote-drawing-panel"><p class="quote-drawing-title">Abaco delle misure</p><svg class="quote-drawing" viewBox="0 0 440 340" role="img" aria-label="Schema del serramento"></svg><p class="quote-drawing-caption">Vista interna. Ante numerate da destra a sinistra.</p></div>
+      <h2>Le tue scelte</h2><div class="ai-summary-list"></div>
+      <a class="btn btn-wine ai-whatsapp" target="_blank" rel="noopener noreferrer">Scrivi su WhatsApp</a>
+    </aside>
+  </div></section>
+</div>
+
 </main>
 
 <style>
@@ -626,12 +647,12 @@ const ICON={
 const SVGI=id=>'<svg viewBox="0 0 120 120" aria-hidden="true">'+ICON[id]+'</svg>';
 
 /* ====== Pagine (routing sull'hash) ====== */
-const PAGES=['home','chi-siamo','prodotti','sistemi','lavorazione','preventivo-schema'];
+const PAGES=['home','chi-siamo','prodotti','sistemi','lavorazione','preventivo-schema','preventivo-ai'];
 function route(){
   const h=location.hash.slice(1), page=h==='preventivo'?'preventivo-schema':PAGES.includes(h)?h:'home';
   PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===page));
   document.querySelectorAll('[data-nav]').forEach(a=>{ if(a.dataset.nav===page && a.classList.contains('l')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  document.title=(page==='home'?'':({'chi-siamo':'Chi siamo','prodotti':'Prodotti','sistemi':'I nostri sistemi','lavorazione':'Come lavoriamo','preventivo-schema':'Preventivo'})[page]+' · ')+AZ.nome;
+  document.title=(page==='home'?'':({'chi-siamo':'Chi siamo','prodotti':'Prodotti','sistemi':'I nostri sistemi','lavorazione':'Come lavoriamo','preventivo-schema':'Preventivo','preventivo-ai':'Preventivo con AI'})[page]+' · ')+AZ.nome;
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route); route();
@@ -745,5 +766,6 @@ document.getElementById('c-form').addEventListener('submit',e=>{
 <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Riproduzione musica di sottofondo" title="Retro House · StudioKolomna / Pixabay"><span aria-hidden="true">♫</span><span>Musica OFF</span></button>
 <script src="./music.js"></script>
 <script src="./quote-prices.js"></script><script src="./ral-classic.js"></script><script src="./quote-wood.js"></script><script src="./quote-colors.js"></script><script src="./preventivo-drawing.js"></script><script src="./preventivo-schema.js"></script>
+<script src="./ai-guide.js"></script>
 </body>
 </html>
