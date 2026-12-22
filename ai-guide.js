@@ -11,6 +11,7 @@
   const num=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
   const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   let state={}, history=[], editing=null, draft=new Set();
+  window.getGuideContext=()=>({choices:{...state},question:current()?.q||'Configurazione completata'});
   const has=k=>Object.prototype.hasOwnProperty.call(state,k);
   const options=(...v)=>v;
   const glassFeatures=['Trasparente','Satinato','Basso emissivo','Stratificato','Temperato','Controllo solare','Isolamento acustico'];
@@ -144,16 +145,15 @@
       b.append(name,val);b.title='Modifica '+s.label;b.onclick=()=>edit(s.k);list.append(b);
     }
     const w=Number(state.larghezza), h=Number(state.altezza), qty=Number(state.elementi);
-    const key=state.materiale==='Alluminio'?(state.taglio==='Taglio termico'?'termico':state.taglio==='Senza taglio termico'?'standard':''):state.materiale==='PVC'?'pvc':state.materiale==='Legno'?'legno_puro':state.materiale==='Legno-alluminio'?'legno':'';
-    const rate=prices.materials[key]?.rate;
     const leaves=Array.from({length:Number(state.ante||1)},(_,i)=>({type:state['leaf'+i]||'Fisso',side:state['leaf'+i+'side']==='Destra'?'right':'left',direction:state['leaf'+i+'dir']||''}));
+    const breakdown=window.calculateQuoteEstimate({width:w,height:h,quantity:qty,material:state.materiale,profile:state.taglio,leaves});
     let estimate=null;
-    if(w>0&&h>0&&qty>0&&Number.isFinite(rate)){
-      const area=w*h/10000, open=leaves.filter(l=>l.type!=='Fisso').length, tilt=leaves.filter(l=>l.type==='Anta-ribalta').length;
-      estimate=(Math.max(area,prices.minAreaPerWindow)*rate+Math.max(0,open-1)*prices.extraOpeningLeaf+tilt*prices.extraTiltLeaf)*qty;
+    if(breakdown){
+      estimate=breakdown.total;
       $('.ai-price').textContent=money.format(estimate);
-      $('.ai-price-detail').textContent=num.format(w*h*qty/10000)+' m² totali · '+qty+' elementi. La stima cambia con le scelte.';
+      $('.ai-price-detail').textContent=num.format(breakdown.area)+' m² totali · '+qty+' elementi. La stima cambia con le scelte.';
     }else{$('.ai-price').textContent='Da completare';$('.ai-price-detail').textContent='Scegli misure e materiale per vedere la stima.';}
+    window.renderQuoteBreakdown($('.ai-price-detail'),breakdown);
     const inside=state.interno||'', wood=Object.keys(woods).find(k=>inside==='Effetto legno · '+woods[k]);
     window.drawTreeWindow($('.quote-drawing'),{settings:leaves,width:w,height:h,material:state.materiale==='PVC'?'pvc':state.materiale?.includes('Legno')?'legno':'standard',ralCode:inside.startsWith('RAL ')?inside.slice(4):'',woodKey:wood||'',external:state.esterno==='Stesso colore interno'?inside:state.esterno||''});
     const lines=all.filter(s=>has(s.k)&&s.k!=='priority').map(s=>s.label+': '+label(state[s.k]));

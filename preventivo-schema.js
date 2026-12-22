@@ -137,23 +137,19 @@
     else {const p=document.createElement('p');p.textContent='Nessuna scelta ancora.';summary.append(p);}
     const inside=value('interno')||value('esterno');
     window.drawTreeWindow(svg,{settings:leaves.map(l=>({type:l.type||'Fisso',side:l.side==='Destra'?'right':'left',direction:l.direction})),width:Number(value('larghezza')),height:Number(value('altezza')),material:material==='PVC'?'pvc':material.includes('Legno')?'legno':'standard',ralCode:inside.startsWith('wood:')?'':inside,woodKey:inside.startsWith('wood:')?inside.slice(5):'',external:color(value('esterno'))});
-    const config=window.QUOTE_PRICES;
-    const key=material==='Alluminio'?(value('taglio')==='Taglio termico'?'termico':value('taglio')==='Senza taglio termico'?'standard':''):material==='PVC'?'pvc':material==='Legno'?'legno_puro':material==='Legno-alluminio'?'legno':'';
-    const rate=config.materials[key]?.rate;
     const valid=Array.from(form.querySelectorAll('input[type="number"]')).every(el=>el.disabled||el.checkValidity());
     const w=Number(value('larghezza')), h=Number(value('altezza')), qty=Number(value('elementi'));
+    const breakdown=valid?window.calculateQuoteEstimate({width:w,height:h,quantity:qty,material,profile:value('taglio'),leaves}):null;
     let estimate=null;
-    if(valid&&w>0&&h>0&&qty>0&&Number.isFinite(rate)){
-      const area=w*h/10000, open=leaves.filter(l=>l.type&&l.type!=='Fisso').length;
-      const tilt=leaves.filter(l=>l.type==='Anta-ribalta').length;
-      const base=Math.max(area,config.minAreaPerWindow)*rate;
-      estimate=(base+Math.max(0,open-1)*config.extraOpeningLeaf+tilt*config.extraTiltLeaf)*qty;
+    if(breakdown){
+      estimate=breakdown.total;
       priceValue.textContent=euro.format(estimate);
-      priceDetail.textContent=decimal.format(area*qty)+' m² totali · '+qty+' elementi. La stima si aggiorna con le aperture selezionate.';
+      priceDetail.textContent=decimal.format(breakdown.area)+' m² totali · '+qty+' elementi. La stima si aggiorna con le aperture selezionate.';
     }else{
       priceValue.textContent='Stima da completare';
-      priceDetail.textContent=material==='Alluminio'&&!key?'Seleziona il tipo di profilo in alluminio.':'Inserisci misure valide e materiale.';
+      priceDetail.textContent=material==='Alluminio'&&!value('taglio')?'Seleziona il tipo di profilo in alluminio.':'Inserisci misure valide e materiale.';
     }
+    window.renderQuoteBreakdown(priceDetail,breakdown);
     const message='Buongiorno, vorrei un preventivo per questo serramento.\n'+rows.filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n')+
       (estimate===null?'':'\nStima dimostrativa: '+euro.format(estimate)+' (IVA e posa escluse).');
     contact.href='https://wa.me/393289425169?text='+encodeURIComponent(message);
