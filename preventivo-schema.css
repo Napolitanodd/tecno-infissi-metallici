@@ -66,3 +66,6 @@
 .tree-price h3 { color:var(--olive-deep); font-size:1.1rem; }
 .tree-price .tree-price-value { color:var(--wine); font:750 clamp(1.35rem,3vw,2rem)/1.2 system-ui,sans-serif; margin:.4rem 0; }
 .tree-price-detail { font-size:.9rem; color:var(--muted); }
+.tree-price { border:2px solid #98610c; background:#fff3d6; }
+.tree-price h3 { display:inline-block; padding:.35rem .65rem; border-radius:6px; background:#704500; color:#fff; font-size:1.05rem; font-weight:800; letter-spacing:.025em; }
+.tree-price .tree-note { color:#624000; font-weight:650; }
