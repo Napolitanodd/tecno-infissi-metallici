@@ -62,3 +62,7 @@
 .tree-checks label { padding:.45rem; border:1px solid #c8d2c7; border-radius:8px; cursor:pointer; }
 .tree-checks label:has(input:checked) { background:#e5ecd6; border-color:var(--olive-deep); }
 @media(max-width:800px) { #p-preventivo-schema .tree-summary { max-height:none; overflow:visible; } }
+.tree-price { margin:1rem 0; padding:1rem; border:1px solid #aebd98; border-radius:12px; background:#f0f3e7; }
+.tree-price h3 { color:var(--olive-deep); font-size:1.1rem; }
+.tree-price .tree-price-value { color:var(--wine); font:750 clamp(1.35rem,3vw,2rem)/1.2 system-ui,sans-serif; margin:.4rem 0; }
+.tree-price-detail { font-size:.9rem; color:var(--muted); }

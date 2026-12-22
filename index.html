@@ -73,7 +73,6 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
     <a class="l" href="#lavorazione" data-nav="lavorazione">Come lavoriamo</a>
     <a class="l" href="#sistemi" data-nav="sistemi">Sistemi</a>
     <a class="l" href="#preventivo-schema" data-nav="preventivo-schema">Preventivo</a>
-    <a class="l" href="#preventivo" data-nav="preventivo">Preventivo Ideale</a>
   </div></nav>
 </header>
 
@@ -126,7 +125,7 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
     <div>
       <h1>Fuori il mondo.<br>Dentro, <em>solo casa tua.</em></h1>
       <p class="lead">Freddo, rumore, spifferi e pensieri restano dall'altra parte del vetro. Progettiamo, produciamo e montiamo serramenti su misura, dal rilievo in cantiere alla posa.</p>
-      <div class="cta-row"><a class="btn btn-wine" target="_blank" rel="noopener" href="https://wa.me/393289425169?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20serramenti.">Scrivici su WhatsApp</a></div>
+      <div class="cta-row"><a class="btn btn-wine" target="_blank" rel="noopener" href="https://wa.me/393289425169?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20serramenti.">Scrivici su WhatsApp</a><a class="btn btn-line" href="#preventivo-schema">Calcola preventivo</a></div>
     </div>
   </div>
 </section>
@@ -546,152 +545,13 @@ nav a.l[aria-current="page"]{background:var(--wine);color:#fff}
       </div>
       <button type="button" class="btn btn-line tree-reset">Azzera configurazione</button>
     </form>
-    <aside class="tree-summary"><h2>Riepilogo</h2><p>Le scelte aggiornano il riepilogo in tempo reale.</p><div class="tree-result" aria-live="polite"></div><a class="btn btn-wine tree-contact" target="_blank" rel="noopener noreferrer">Richiedi preventivo su WhatsApp</a><p class="tree-note">La fattibilità e il prezzo saranno confermati dall’azienda.</p></aside>
+    <aside class="tree-summary"><h2>Riepilogo</h2><p>Le scelte aggiornano il riepilogo in tempo reale.</p>
+      <div class="tree-price" aria-live="polite"><h3>Prezzo indicativo</h3><p class="tree-price-value">Completa misure e materiale</p><p class="tree-price-detail"></p><p class="tree-note">Stima dimostrativa con tariffe di esempio. IVA, posa, vetri speciali e accessori esclusi. Il prezzo definitivo sarà confermato dall’azienda.</p></div>
+      <div class="tree-result" aria-live="polite"></div><a class="btn btn-wine tree-contact" target="_blank" rel="noopener noreferrer" href="https://wa.me/393289425169?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20serramenti.">Scrivi su WhatsApp con il riepilogo</a></aside>
   </div></section>
 </div>
 
 <!-- TREE-PREVENTIVO-END -->
-<div class="page" id="p-preventivo">
-  <section class="hero-in">
-    <div class="wrap">
-      <span class="eyebrow">Calcolatore</span>
-      <h1>Quanto costa il tuo serramento?</h1>
-      <p>Inserisci misure, materiale e quantità per ottenere una stima orientativa.</p>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap quote-layout">
-      <form id="quote-form">
-        <h2>Le tue finestre</h2>
-        <p>Le misure sono espresse in centimetri. Aggiungi un gruppo per ogni tipo di finestra.</p>
-        <div id="quote-items"></div>
-        <button class="btn btn-line" id="quote-add" type="button">+ Aggiungi un gruppo</button>
-      </form>
-      <aside class="quote-summary" aria-label="Riepilogo del preventivo">
-        <h2>Riepilogo</h2>
-        <p id="quote-demo" class="quote-notice">Prezzi e supplementi dimostrativi, inclusa la ribalta. Da sostituire con il listino aziendale.</p>
-        <div id="quote-result" aria-live="polite" aria-atomic="true"></div>
-        <p class="quote-note">Stima orientativa, IVA e posa escluse. Tipo di apertura, vetri, accessori e condizioni del vano possono modificare il prezzo. Il preventivo definitivo richiede un sopralluogo.</p>
-        <a id="quote-contact" class="btn btn-wine" target="_blank" rel="noopener noreferrer">Richiedi preventivo su WhatsApp</a>
-      </aside>
-    </div>
-  </section>
-  <template id="quote-item-template">
-    <fieldset class="quote-item">
-      <legend>Finestra <span class="quote-number"></span></legend>
-      <div class="quote-fields">
-        <label>Larghezza (cm)<input name="width" type="number" min="30" max="400" step="1" value="120" required></label>
-        <label>Altezza (cm)<input name="height" type="number" min="30" max="350" step="1" value="140" required></label>
-        <label>Quantità<input name="quantity" type="number" min="1" max="30" step="1" value="1" required></label>
-        <label>Materiale<select name="material" required></select></label>
-        <label>Ante apribili
-          <select name="opening">
-            <option value="0">0 · Finestra fissa</option>
-            <option value="1" selected>1 anta</option>
-            <option value="2">2 ante</option>
-            <option value="3">3 ante</option>
-            <option value="4">4 ante</option>
-          </select>
-        </label>
-      </div>
-      <fieldset class="quote-colors">
-        <legend>Colorazione del telaio · RAL Classic</legend>
-        <p>Scegli una finitura o una tinta dalla cartella RAL.</p>
-        <div class="quote-bicolor">
-          <label class="quote-bicolor-toggle"><input type="checkbox" name="bicolor"> Bicolore · interno ed esterno</label>
-          <div class="quote-bicolor-fields" hidden>
-            <p>La finitura scelta qui sotto sarà quella interna. Seleziona quella esterna separatamente.</p>
-            <p class="quote-popular-title">Finiture standard esterne</p>
-            <div class="quote-popular-grid quote-exterior-standard" aria-label="Finiture standard esterne"></div>
-            <label>Cartella RAL ed effetto legno esterni<select name="exterior"><option value="">Scegli un’altra finitura esterna</option></select></label>
-            <div class="quote-exterior-preview"><span class="quote-exterior-chip" aria-hidden="true"></span><strong class="quote-exterior-name">Finitura esterna da scegliere</strong></div>
-            <p>Lo schema della finestra mostra il lato interno. Eventuali supplementi saranno confermati nel preventivo.</p>
-          </div>
-        </div>
-        <p class="quote-inner-caption" hidden>Finitura interna</p>
-        <div class="quote-color-current"><span class="quote-color-chip" aria-hidden="true"></span><strong class="quote-color-name" aria-live="polite">Seleziona una finitura</strong></div>
-        <input type="hidden" name="ral" value="">
-        <input type="hidden" name="wood" value="">
-        <p class="quote-popular-title quote-standard-heading">Finiture standard</p>
-        <div class="quote-popular-grid" aria-label="Finiture standard"></div>
-        <div class="quote-wood">
-          <h3>Finitura effetto legno</h3>
-          <p>Scegli una venatura per il telaio. I campioni sono indicativi.</p>
-          <div class="quote-wood-grid" aria-label="Finiture effetto legno"></div>
-        </div>
-        <button type="button" class="quote-color-toggle" aria-expanded="true">Chiudi la cartella RAL</button>
-        <div class="quote-color-picker">
-          <label>Cerca un codice o una tinta<input type="search" class="quote-color-search" placeholder="Es. 7016, antracite"></label>
-          <div class="quote-color-grid" aria-label="Colori RAL Classic"></div>
-          <p class="quote-color-count" aria-live="polite"></p>
-          <button type="button" class="quote-color-standard">Azzera selezione</button>
-        </div>
-        <div class="quote-harmony">
-          <h3>Trova il colore abbinato</h3>
-          <p>Indica i colori presenti vicino al serramento per ricevere un suggerimento.</p>
-          <div class="quote-harmony-fields">
-            <label>Facciata o parete<select class="quote-wall"></select><input class="quote-wall-custom" type="color" value="#d6c6ad" aria-label="Colore personalizzato della parete" hidden></label>
-            <label>Davanzale o elementi vicini (facoltativo)<select class="quote-trim"></select><input class="quote-trim-custom" type="color" value="#a49c91" aria-label="Colore personalizzato degli elementi vicini" hidden></label>
-          </div>
-          <label class="quote-harmony-style">Preferenza<select class="quote-harmony-mode"><option value="harmonic">Tono armonico</option><option value="contrast">Contrasto evidente</option></select></label>
-          <div class="quote-harmony-result" aria-live="polite"></div>
-        </div>
-        <p class="quote-color-note">Le tinte a schermo sono indicative. Per la scelta definitiva consulta una mazzetta RAL fisica. Eventuali supplementi saranno confermati nel preventivo.</p>
-      </fieldset>
-      <div class="quote-history" aria-label="Cronologia delle misure">
-        <p class="quote-history-title">Gestione misure</p>
-        <button type="button" class="quote-reset">Misure iniziali</button>
-        <button type="button" class="quote-undo" disabled>← Indietro</button>
-        <button type="button" class="quote-redo" disabled>Avanti →</button>
-      </div>
-      <fieldset class="quote-leaf-settings">
-        <legend>Ribalta per anta</legend>
-        <label class="quote-count-label">Numero di ante con ribalta
-          <select name="tiltCount"><option value="0">0 · Nessuna</option></select>
-        </label>
-        <p>Le ante sono numerate da destra a sinistra, guardando la finestra dall’interno. Seleziona le ante da dotare di ribalta.</p>
-        <div class="quote-leaf-list"></div>
-        <p class="quote-leaf-status" aria-live="polite"></p>
-        <p class="quote-fixed-note" hidden>La finestra fissa non ha ante apribili.</p>
-      </fieldset>
-      <div class="quote-drawing-panel">
-        <p class="quote-drawing-title">Abaco delle misure</p>
-        <p class="quote-preset-label">Scegli una misura di partenza o modifica i campi sopra.</p>
-        <div class="quote-presets" aria-label="Misure di esempio, larghezza per altezza in centimetri">
-          <button type="button" class="quote-preset" data-width="60" data-height="90">60 × 90</button>
-          <button type="button" class="quote-preset" data-width="90" data-height="120">90 × 120</button>
-          <button type="button" class="quote-preset" data-width="120" data-height="140">120 × 140</button>
-          <button type="button" class="quote-preset" data-width="180" data-height="150">180 × 150</button>
-          <button type="button" class="quote-preset" data-width="240" data-height="210">240 × 210</button>
-        </div>
-        <svg class="quote-drawing" viewBox="0 0 440 340" role="img" aria-label="Schema della finestra"></svg>
-        <p class="quote-drawing-caption">Vista frontale dall’interno, con ante numerate da destra a sinistra. Il tratteggio indica l’apertura. Verificare la fattibilità al sopralluogo.</p>
-      </div>
-      <button class="quote-remove" type="button">Rimuovi gruppo</button>
-    </fieldset>
-  </template>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </main>
 
 <style>
@@ -766,12 +626,12 @@ const ICON={
 const SVGI=id=>'<svg viewBox="0 0 120 120" aria-hidden="true">'+ICON[id]+'</svg>';
 
 /* ====== Pagine (routing sull'hash) ====== */
-const PAGES=['home','chi-siamo','prodotti','sistemi','lavorazione','preventivo','preventivo-schema'];
+const PAGES=['home','chi-siamo','prodotti','sistemi','lavorazione','preventivo-schema'];
 function route(){
-  const h=location.hash.slice(1), page=PAGES.includes(h)?h:'home';
+  const h=location.hash.slice(1), page=h==='preventivo'?'preventivo-schema':PAGES.includes(h)?h:'home';
   PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===page));
   document.querySelectorAll('[data-nav]').forEach(a=>{ if(a.dataset.nav===page && a.classList.contains('l')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  document.title=(page==='home'?'':({'chi-siamo':'Chi siamo','prodotti':'Prodotti','sistemi':'I nostri sistemi','lavorazione':'Come lavoriamo','preventivo':'Preventivo Ideale','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo','preventivo-schema':'Preventivo'})[page]+' · ')+AZ.nome;
+  document.title=(page==='home'?'':({'chi-siamo':'Chi siamo','prodotti':'Prodotti','sistemi':'I nostri sistemi','lavorazione':'Come lavoriamo','preventivo-schema':'Preventivo'})[page]+' · ')+AZ.nome;
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route); route();
@@ -884,6 +744,6 @@ document.getElementById('c-form').addEventListener('submit',e=>{
 <audio id="background-music" src="./retro-house.mp3" preload="none" loop></audio>
 <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Riproduzione musica di sottofondo" title="Retro House · StudioKolomna / Pixabay"><span aria-hidden="true">♫</span><span>Musica OFF</span></button>
 <script src="./music.js"></script>
-<script src="./quote-prices.js"></script><script src="./ral-classic.js"></script><script src="./quote-wood.js"></script><script src="./quote-colors.js"></script><script src="./quote-harmony.js"></script><script src="./quote-bicolor.js"></script><script src="./quote.js"></script><script src="./preventivo-drawing.js"></script><script src="./preventivo-schema.js"></script>
+<script src="./quote-prices.js"></script><script src="./ral-classic.js"></script><script src="./quote-wood.js"></script><script src="./quote-colors.js"></script><script src="./preventivo-drawing.js"></script><script src="./preventivo-schema.js"></script>
 </body>
 </html>

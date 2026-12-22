@@ -4,6 +4,9 @@
   const field=name=>form.elements.namedItem(name);
   const value=name=>field(name)?.value || '';
   const summary=document.querySelector('.tree-result'), contact=document.querySelector('.tree-contact');
+  const priceValue=document.querySelector('.tree-price-value'), priceDetail=document.querySelector('.tree-price-detail');
+  const euro=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+  const decimal=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
   const svg=document.querySelector('#p-preventivo-schema .quote-drawing');
   const choices={
     'Caratteristiche vetro':['Trasparente','Satinato','Basso emissivo','Stratificato','Temperato','Controllo solare','Isolamento acustico'],
@@ -134,11 +137,26 @@
     else {const p=document.createElement('p');p.textContent='Nessuna scelta ancora.';summary.append(p);}
     const inside=value('interno')||value('esterno');
     window.drawTreeWindow(svg,{settings:leaves.map(l=>({type:l.type||'Fisso',side:l.side==='Destra'?'right':'left',direction:l.direction})),width:Number(value('larghezza')),height:Number(value('altezza')),material:material==='PVC'?'pvc':material.includes('Legno')?'legno':'standard',ralCode:inside.startsWith('wood:')?'':inside,woodKey:inside.startsWith('wood:')?inside.slice(5):'',external:color(value('esterno'))});
-    const complete=value('tipo')&&value('larghezza')&&value('altezza')&&material&&leaves.every(l=>l.type&&(!['Battente','Anta-ribalta','Scorrevole','A libro'].includes(l.type)||l.side)&&(!['Battente','Anta-ribalta','Vasistas'].includes(l.type)||l.direction))&&Array.from(form.querySelectorAll('input[type="number"]')).every(el=>el.disabled||el.checkValidity());
-    if(complete){
-      contact.href='https://wa.me/393289425169?text='+encodeURIComponent('Buongiorno, vorrei un preventivo per questo serramento:\n'+rows.filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n'));
-      contact.removeAttribute('aria-disabled');
-    }else{contact.removeAttribute('href');contact.setAttribute('aria-disabled','true');}
+    const config=window.QUOTE_PRICES;
+    const key=material==='Alluminio'?(value('taglio')==='Taglio termico'?'termico':value('taglio')==='Senza taglio termico'?'standard':''):material==='PVC'?'pvc':material==='Legno'?'legno_puro':material==='Legno-alluminio'?'legno':'';
+    const rate=config.materials[key]?.rate;
+    const valid=Array.from(form.querySelectorAll('input[type="number"]')).every(el=>el.disabled||el.checkValidity());
+    const w=Number(value('larghezza')), h=Number(value('altezza')), qty=Number(value('elementi'));
+    let estimate=null;
+    if(valid&&w>0&&h>0&&qty>0&&Number.isFinite(rate)){
+      const area=w*h/10000, open=leaves.filter(l=>l.type&&l.type!=='Fisso').length;
+      const tilt=leaves.filter(l=>l.type==='Anta-ribalta').length;
+      const base=Math.max(area,config.minAreaPerWindow)*rate;
+      estimate=(base+Math.max(0,open-1)*config.extraOpeningLeaf+tilt*config.extraTiltLeaf)*qty;
+      priceValue.textContent=euro.format(estimate);
+      priceDetail.textContent=decimal.format(area*qty)+' m² totali · '+qty+' elementi. La stima si aggiorna con le aperture selezionate.';
+    }else{
+      priceValue.textContent='Stima da completare';
+      priceDetail.textContent=material==='Alluminio'&&!key?'Seleziona il tipo di profilo in alluminio.':'Inserisci misure valide e materiale.';
+    }
+    const message='Buongiorno, vorrei un preventivo per questo serramento.\n'+rows.filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n')+
+      (estimate===null?'':'\nStima dimostrativa: '+euro.format(estimate)+' (IVA e posa escluse).');
+    contact.href='https://wa.me/393289425169?text='+encodeURIComponent(message);
   }
   const showAlloy=()=>{
     const branch=form.querySelector('.tree-alluminio'), visible=value('materiale')==='Alluminio';

@@ -1,5 +1,5 @@
 /* Sostituire con il listino aziendale prima della pubblicazione.
-   Prezzi in euro per m², IVA e posa escluse. */
+   Prezzi dimostrativi in euro per m², IVA e posa escluse. */
 window.QUOTE_PRICES = {
   demo: true,
   minAreaPerWindow: 1,
@@ -9,6 +9,7 @@ window.QUOTE_PRICES = {
     standard: { label: 'Alluminio standard', rate: 320 },
     termico: { label: 'Alluminio a taglio termico', rate: 450 },
     legno: { label: 'Alluminio-legno', rate: 650 },
-    pvc: { label: 'PVC', rate: 380 }
+    pvc: { label: 'PVC', rate: 380 },
+    legno_puro: { label: 'Legno', rate: 550 }
   }
 };
